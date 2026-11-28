@@ -20,15 +20,13 @@ spec:
         fsGroup: 33
       affinity:
         podAntiAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-            - weight: 100
-              podAffinityTerm:
-                labelSelector:
-                  matchExpressions:
-                    - key: app
-                      operator: In
-                      values: ["desc-sis"]
-                topologyKey: kubernetes.io/hostname
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchExpressions:
+                  - key: app
+                    operator: In
+                    values: ["desc-sis"]
+              topologyKey: kubernetes.io/hostname
       containers:
         - name: sis
           image: docker.io/library/desc-sis-app:v1.0.0
