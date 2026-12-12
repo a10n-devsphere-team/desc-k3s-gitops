@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+name: desc-db-init-sql
+namespace: staging
+data:
+01-init-dbs.sql: |
+CREATE DATABASE IF NOT EXISTS desc_sis CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS moodle CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS wordpress CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE USER IF NOT EXISTS 'desc_app'@'%' IDENTIFIED BY '__DB_PASS__';
+CREATE USER IF NOT EXISTS 'moodle_user'@'%' IDENTIFIED BY '__MOODLE_DB_PASS__';
+CREATE USER IF NOT EXISTS 'wp_user'@'%' IDENTIFIED BY '__WORDPRESS_DB_PASSWORD__';
+
+GRANT ALL PRIVILEGES ON desc_sis.* TO 'desc_app'@'%';
+GRANT ALL PRIVILEGES ON moodle.* TO 'moodle_user'@'%';
+GRANT ALL PRIVILEGES ON wordpress.* TO 'wp_user'@'%';
+FLUSH PRIVILEGES;
