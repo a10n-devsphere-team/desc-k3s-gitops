@@ -1,1 +1,4 @@
 03-config-and-secrets.yaml
+*.pem
+*.key
+.env
